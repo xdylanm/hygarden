@@ -5,8 +5,8 @@
 #include "mqttclientmanager.h"
 #include "messagemanager.h"
 
-#define VERSION_MAJOR 0
-#define VERSION_MINOR 5
+#define VERSION_MAJOR 1
+#define VERSION_MINOR 0
 
 #define SOLENOID_GPIO 0
 #define AMUX_EN_GPIO 14
@@ -86,12 +86,12 @@ void setup()
 
   load_config();
 
-  monitor.soil_moisture_group().set_pins(AMUX_S0_GPIO,AMUX_S1_GPIO,AMUX_S2_GPIO,AMUX_EN_GPIO,A0);
-  config.bme.connected = monitor.bme_sensor().begin(0x76);
+  monitor.bme_sensor().begin(0x76);
   delay(10);
 
   if (!conn->wifi_connect()) {
     Serial.println("Failed to connect to network");
+    // TODO -- blinky
     return;
   }
   
@@ -111,29 +111,14 @@ void loop()
   // check for messages via subscriptions. Timeout through config sample interval
   msg.poll_subscriptions(config, monitor);
 
-  if (config.active) {
-    if (monitor.probe()) {
-      msg.publish_sensor_data(config, monitor);
-      if (config.solenoid.mode == 2) { // auto
-        config.solenoid.state = (monitor.report().moisture_ < config.soil_moisture.threshold);
-      }
-    }
-    if (config.solenoid.mode == 3) { // schedule
-      config.solenoid.state = config.solenoid.schedule.active(); 
-      if (config.solenoid.schedule.last_expired()) {  //
-        Serial.println("Last scheduled day expired..."); 
-        auto* client = MqttClientManager::instance();
-        if ( client->conn().sync_clock() ) {
-          config.solenoid.schedule.update_clock(client->conn().last_sync_time());
-        }
-      }
-    }
+  if (config.active && monitor.probe()) {
+    msg.publish_sensor_data(config, monitor);
   }
 
   msg.keep_alive();
 
   if (config.active) {
-    digitalWrite(SOLENOID_GPIO, config.solenoid.state);
+    digitalWrite(SOLENOID_GPIO, config.solenoid);
   } else {
     digitalWrite(SOLENOID_GPIO, LOW);
   }

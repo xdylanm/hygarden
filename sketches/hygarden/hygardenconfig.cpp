@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 HyGardenConfig::HyGardenConfig() 
-  : topic("/uninitialized"), active(false)
+  : active(false), solenoid(LOW)
 {
   for (int i = 0; i < 16; ++i) {
     uuid[i] = 0x00;
@@ -11,8 +11,7 @@ HyGardenConfig::HyGardenConfig()
 
 
 HyGardenConfig::HyGardenConfig(HyGardenConfig const& o) 
-  : topic(o.topic), active(o.active), bme(o.bme), 
-    soil_moisture(o.soil_moisture), solenoid(o.solenoid), interval(o.interval)
+  : active(o.active), solenoid(o.solenoid), interval(o.interval)
 {
   for (int i = 0; i < 16; ++i) {
     uuid[i] = o.uuid[i];
@@ -25,74 +24,32 @@ HyGardenConfig& HyGardenConfig::operator=(HyGardenConfig const& o)
   if (this == &o) {
     return *this;
   }
-  topic = o.topic;
   for (int i = 0; i < 16; ++i) {
     uuid[i] = o.uuid[i];
   }
   active = o.active;
-  bme = o.bme;
-  soil_moisture = o.soil_moisture;
   solenoid = o.solenoid;
   interval = o.interval;
 }
 
-int HyGardenConfig::solenoidModeFromText(char const* mode) 
+int8_t HyGardenConfig::solenoidStateFromText(char const* mode) 
 {
   if (strcmp(mode, "off") == 0) {
-    return 0;
+    return LOW;
   } else if (strcmp(mode, "on") == 0) {
-    return 1;
-  } else if (strcmp(mode, "auto") == 0) {
-    return 2;
-  } else if (strcmp(mode, "schedule") ==0) {
-    return 3;
+    return HIGH;
   }
   return -1;
 }
 
-String HyGardenConfig::solenoidModeToText(int const mode) 
+String HyGardenConfig::solenoidStateToText(int8_t const mode) 
 {
   if (mode == 0) {
     return String("off");
   } else if (mode == 1) {
     return String("on");
-  } else if (mode == 2) {
-    return String("auto");
-  } else if (mode == 3) {
-    return String("schedule");
   }
   return String("off");
-}
-
-int HyGardenConfig::moistureProbeOpFromText(char const* op)
-{
-  if (strcmp(op, "none") == 0) {
-    return 0;
-  } else if (strcmp(op, "avg") == 0) {
-    return 1;
-  } else if (strcmp(op, "min") == 0) {
-    return 2;
-  } else if (strcmp(op, "max") == 0) {
-    return 3;
-  }
-  return -1;
-}
-
-String HyGardenConfig::moistureProbeOpToText(int const op)
-{
-  switch (op) {
-  case 0:
-    return String("none");
-  case 1:
-    return String("avg");
-  case 2:
-    return String("min");
-  case 3:
-    return String("max");
-  default:
-    break;
-  }
-  return String("none");
 }
 
 namespace {
@@ -139,35 +96,14 @@ String HyGardenConfig::uuidToText(uint8_t const* uuid)
 
 void HyGardenConfig::serialize(JsonObject& obj, bool const include_state /*=false*/) 
 {
-  obj["topic"] = topic;
   auto uuidTxt = uuidToText(uuid);
   obj["uuid"] = uuidTxt;
   obj["active"] = active;
-  
-  // sensors
-  auto sensors_obj = obj.createNestedObject("sensors");
-  auto bme_obj = sensors_obj.createNestedObject("BME280");
-  bme_obj["enabled"] = bme.enabled;
-  bme_obj["count"] = 1;
-  if (include_state) {
-    bme_obj["connected"] = bme.connected;
-  }
-  auto soil_obj = sensors_obj.createNestedObject("SoilMoisture");
-  soil_obj["count"] = soil_moisture.count;
-  soil_obj["enabled"] = soil_moisture.enabled;
-  soil_obj["threshold"] = soil_moisture.threshold;
-  soil_obj["operation"] = moistureProbeOpToText(soil_moisture.op);
-  soil_obj["select"] = soil_moisture.selected_probe;
-  
+
   // solenoid
-  auto solenoid_obj = obj.createNestedObject("solenoid");
-  solenoid_obj["mode"] = solenoidModeToText(solenoid.mode);
-  solenoid_obj["min_on"] = solenoid.min_on;
-  solenoid_obj["max_on"] = solenoid.max_on;
-  auto schedule_obj = solenoid_obj.createNestedObject("schedule");
-  solenoid.schedule.serialize(schedule_obj);
   if (include_state) {
-    solenoid_obj["state"] = solenoid.state;
+    auto const solenoidState = solenoidStateToText(solenoid);
+    obj["solenoid"] = solenoidState;
   }
 
   // interval
@@ -179,65 +115,17 @@ void HyGardenConfig::serialize(JsonObject& obj, bool const include_state /*=fals
 
 void HyGardenConfig::unserialize(JsonObject const& obj) 
 {
-  if (auto in_topic = obj["topic"].as<char const*>()) {
-    topic = String(in_topic);
-  }
   if (auto in_id = obj["uuid"].as<char const*>()) {
     uuidFromText(in_id, uuid);
   }
   if (obj.containsKey("active")) {
     active = obj["active"].as<bool>();
   }
-  
-  // sensors
-  if (obj["sensors"]["BME280"].containsKey("enabled")) {
-    bme.enabled = obj["sensors"]["BME280"]["enabled"].as<bool>();
+
+  if (auto solenoidState = obj["solenoid"].as<char const*>()) {
+    solenoid = solenoidStateFromText(solenoidState);
   }
-  JsonObject sm_obj = obj["sensors"]["SoilMoisture"];
-  if (!sm_obj.isNull()) {
-    if (sm_obj.containsKey("count")) {
-      int sm_count = sm_obj["count"].as<int>();
-      soil_moisture.count = (sm_count <= MAX_SOIL_MOISTURE_PROBES ? sm_count : MAX_SOIL_MOISTURE_PROBES);
-    }
-    if (sm_obj.containsKey("enabled")) {
-      soil_moisture.enabled = sm_obj["enabled"].as<bool>();
-    }
-    if (sm_obj.containsKey("threshold")) {
-      float const t = sm_obj["threshold"].as<float>(); 
-      if (t >= 0.0F && t <= 1.0F) {
-        soil_moisture.threshold = t;
-      }
-    }
-    if (auto op = sm_obj["operation"].as<char const*>()) {
-      int const iop = moistureProbeOpFromText(op);
-      if (op >= 0) {
-        soil_moisture.op = iop;
-      }
-    }
-    if (sm_obj.containsKey("select")) {
-      int const sel = sm_obj["select"];
-      if (sel >= 0 && sel < soil_moisture.count) {
-        soil_moisture.selected_probe = sel;
-      }
-    }
-  }
-  // solenoid
-  JsonObject sol_obj = obj["solenoid"];
-  if (!sol_obj.isNull()) {
-    if (auto mode = sol_obj["mode"].as<char const*>()) {
-      solenoid.mode = solenoidModeFromText(mode);
-    }
-    if (sol_obj.containsKey("min_on")) {
-      solenoid.min_on = sol_obj["min_on"].as<uint32_t>();
-    }
-    if (sol_obj.containsKey("max_on")) {
-      solenoid.max_on = sol_obj["max_on"].as<uint32_t>();
-    }
-    auto sched_obj = sol_obj["schedule"].as<JsonObject>();
-    if (!sched_obj.isNull()) {
-      solenoid.schedule.unserialize(sched_obj);
-    }
-  }
+
   // Intervals
   JsonObject iobj = obj["interval"];
   if (!iobj.isNull()) {
@@ -249,5 +137,4 @@ void HyGardenConfig::unserialize(JsonObject const& obj)
     }
   }
   
-
 }

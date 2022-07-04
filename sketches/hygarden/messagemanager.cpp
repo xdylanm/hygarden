@@ -89,11 +89,6 @@ void MessageManager::updateSensorsMonitor(
   if (!old_config || (old_config->interval.report != config.interval.report)) {
     monitor.set_report_interval(config.interval.report*1000);
   }
-
-  monitor.soil_moisture_group().set_probe_count(config.soil_moisture.count);
-  monitor.soil_moisture_group().set_enabled(config.soil_moisture.enabled);
-  monitor.soil_moisture_group().set_op(config.soil_moisture.op);
-  monitor.soil_moisture_group().set_selected_probe(config.soil_moisture.selected_probe);
 }
 
 void MessageManager::on_discovery(char* data, uint16_t const len, HyGardenConfig& config)
@@ -179,9 +174,6 @@ void MessageManager::on_control(
     } else if (strcmp(action, "write") == 0) {
       auto const old_config = config;
       config.unserialize(json_input.as<JsonObject>());
-      if (config.solenoid.mode < 2) {
-        config.solenoid.state = config.solenoid.mode;
-      }
       updateSensorsMonitor(config, monitor, &old_config);
 
     } else if (strcmp(action, "store") == 0) {
@@ -189,11 +181,13 @@ void MessageManager::on_control(
         Serial.println("failed to mount storage for store action");
       }
       
+      /*
       if (LittleFS.exists("/config.json")) {
         Serial.println("config file exists");
       } else {
         Serial.println("config file doesn't exist");
       }
+      */
       
       File hf = LittleFS.open("/config.json","w");
       if (!hf) {
@@ -223,8 +217,7 @@ void MessageManager::publish_sensor_data(
   json_data["temperature"] = monitor.report().temperature_;
   json_data["pressure"] = monitor.report().pressure_;
   json_data["humidity"] = monitor.report().humidity_;
-  json_data["moisture"] = monitor.report().moisture_;
-  json_data["solenoid"] = config.solenoid.state;
+  json_data["solenoid"] = config.solenoid;
 
   char output[MAX_BUF_LEN];
   serializeJson(json_data, output);

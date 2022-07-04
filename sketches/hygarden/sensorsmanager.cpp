@@ -9,7 +9,6 @@ void SensorsData::reset() {
   temperature_ = 0;
   pressure_ = 0;
   humidity_ = 0;
-  moisture_ = 0;
 }
 
 void SensorsData::average(uint32_t count) {
@@ -17,14 +16,13 @@ void SensorsData::average(uint32_t count) {
   temperature_ /= fcount;
   pressure_ /= fcount; 
   humidity_ /= fcount;
-  moisture_ /= fcount;
 }
 
 SensorsManager::SensorsManager(
   uint32_t sample_interval, 
   uint32_t report_interval) :
   sample_interval_(sample_interval), report_interval_(report_interval),
-  sample_count_(0), soil_moisture_group_(1)
+  sample_count_(0)
 {
   reset();    
 }
@@ -35,7 +33,6 @@ bool SensorsManager::probe()
     sample_data_.temperature_ += bme_.readTemperature();
     sample_data_.pressure_ += bme_.readPressure() / 100.0F;
     sample_data_.humidity_ += bme_.readHumidity();
-    sample_data_.moisture_ += soil_moisture_group_.get_enabled() ? 1.0F - soil_moisture_group_.read() : 0; // invert: more capacitance = more moisture
     sample_count_++;
     //Serial.print("Sampled sensors ("); 
     //Serial.print(sample_count_);

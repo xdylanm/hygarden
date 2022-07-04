@@ -36,8 +36,6 @@ int8_t ConnectionManager::initialize()
 bool ConnectionManager::load_certs() 
 {
   static const char* PROGMEM CA_CERT_FILE = "/mosquitto-ca.crt";
-  static const char* PROGMEM CLIENT_CERT_FILE = "/mqtt-client.crt";
-  static const char* PROGMEM CLIENT_KEY_FILE = "/mqtt-client.key"; 
 
   Serial.println(); 
   Serial.println("Loading certificates...");
@@ -66,37 +64,6 @@ bool ConnectionManager::load_certs()
     hf.close();
   }
 
-/*
-  // Client certificate
-  hf = LittleFS.open(CLIENT_CERT_FILE,"r");
-  if (!hf) {
-    Serial.printf("Failed to read %s\n",CLIENT_CERT_FILE);
-    LittleFS.end(); // unmount the file system
-    return false;
-  } else {
-    String data = hf.readString();
-    Serial.printf("Read certificate file %s\n",CLIENT_CERT_FILE);
-    Serial.println(data);
-    m_client_cert = BearSSL::X509List(data.c_str());
-    
-    hf.close();
-  }
-
-  // Client private key
-  hf = LittleFS.open(CLIENT_KEY_FILE,"r");
-  if (!hf) {
-    Serial.printf("Failed to read %s\n",CLIENT_KEY_FILE);
-    LittleFS.end(); // unmount the file system
-    return false;
-  } else {
-    String data = hf.readString();
-    Serial.printf("Read certificate file %s\n",CLIENT_KEY_FILE);
-    Serial.println(data);
-    m_client_key = BearSSL::PrivateKey(data.c_str());
-    
-    hf.close();
-  }
-*/
   m_client.setTrustAnchors(&m_ca_cert);
   //m_client.setClientRSACert(&m_client_cert, &m_client_key);
 

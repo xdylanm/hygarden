@@ -4,8 +4,6 @@
 #include <Wire.h>
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BME280.h>
-#include "soilmoistureprobegroup.h"
-
 
 struct SensorsData {
   SensorsData(); 
@@ -15,7 +13,6 @@ struct SensorsData {
   float temperature_;
   float pressure_;
   float humidity_;
-  float moisture_;
 };
 
 class SensorsManager
@@ -31,7 +28,6 @@ public:
   void set_report_interval(uint32_t T);
 
   Adafruit_BME280& bme_sensor() { return bme_; }
-  SoilMoistureProbeGroup& soil_moisture_group() { return soil_moisture_group_; }
   
 private:
   
@@ -51,7 +47,6 @@ private:
   bool interval_elapsed(Interval& i);
 
   Adafruit_BME280 bme_;   
-  SoilMoistureProbeGroup soil_moisture_group_;
 }; 
 
 
