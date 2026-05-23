@@ -1,13 +1,13 @@
 [
   {
-    "id": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "id": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "type": "tab",
     "label": "HyGarden v3",
     "disabled": false,
     "info": ""
   },
   {
-    "id": "76de71bc-30ca-46c1-90dd-e0986eb11c5d",
+    "id": "4460f3c0-2dfa-4b82-9d93-93f01d043951",
     "type": "mqtt-broker",
     "name": "mqtt-broker",
     "broker": "192.168.1.11",
@@ -32,7 +32,7 @@
     "sessionExpiry": ""
   },
   {
-    "id": "e7861e34-5107-48f0-9a7c-2ecc825009d1",
+    "id": "31fb7992-1569-4dff-bd0d-16aecfbf3f81",
     "type": "ui_tab",
     "name": "HyGarden v3",
     "icon": "fa-leaf",
@@ -41,10 +41,10 @@
     "hidden": false
   },
   {
-    "id": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "id": "72a55c24-da06-4847-9621-000405b4ce01",
     "type": "ui_group",
     "name": "Environment",
-    "tab": "e7861e34-5107-48f0-9a7c-2ecc825009d1",
+    "tab": "31fb7992-1569-4dff-bd0d-16aecfbf3f81",
     "order": 1,
     "disp": true,
     "width": "7",
@@ -52,10 +52,10 @@
     "className": ""
   },
   {
-    "id": "2acb4698-7bcd-4730-80e2-00ab8377cff6",
+    "id": "261896d7-c450-47ad-aa80-d663c88cfd6e",
     "type": "ui_group",
     "name": "Schedule",
-    "tab": "e7861e34-5107-48f0-9a7c-2ecc825009d1",
+    "tab": "31fb7992-1569-4dff-bd0d-16aecfbf3f81",
     "order": 2,
     "disp": true,
     "width": "7",
@@ -63,10 +63,10 @@
     "className": ""
   },
   {
-    "id": "04606535-490a-41f3-a400-4b0ddb8aa8d0",
+    "id": "bf1f4d44-bd26-42f9-bdd8-3a6934770f7b",
     "type": "ui_group",
     "name": "Manual Control",
-    "tab": "e7861e34-5107-48f0-9a7c-2ecc825009d1",
+    "tab": "31fb7992-1569-4dff-bd0d-16aecfbf3f81",
     "order": 3,
     "disp": true,
     "width": "7",
@@ -74,14 +74,14 @@
     "className": ""
   },
   {
-    "id": "f9f80d0a-2d01-498d-981a-27ed567173e4",
+    "id": "aa5bc72b-18b5-429a-acbb-ea595c00ee6a",
     "type": "mqtt in",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "environment",
     "topic": "hygarden/environment",
     "qos": "0",
     "datatype": "json",
-    "broker": "76de71bc-30ca-46c1-90dd-e0986eb11c5d",
+    "broker": "4460f3c0-2dfa-4b82-9d93-93f01d043951",
     "nl": false,
     "rap": true,
     "rh": 0,
@@ -89,21 +89,44 @@
     "y": 100,
     "wires": [
       [
-        "c664761d-56b3-484a-9a2b-28865990b38f",
-        "40d5824e-c655-4701-88af-b33824268a36",
-        "f17ac8a4-c29e-47a1-bda3-62eef971f2b5",
-        "71e30b33-9469-40ba-be5f-9d42d4741b00",
-        "a0713ad2-dfa0-4381-a1b2-50b3b625bd73",
-        "4c9bc65a-3b9c-432a-b8e0-46fca3ffa109",
-        "de5b11f3-b7f6-4451-99c4-b3840e74d4ef"
+        "02a73d5d-75d2-4745-bf39-ce949ad1644d",
+        "46d6fd55-2b91-4a54-86cc-8a1a6603f621",
+        "845d3e4a-43c4-4e89-8b57-e2bf5a39a7e0",
+        "c48ff201-651b-4e5c-8af0-70cb9cc8ae77",
+        "62d6454d-c5b9-4a85-aa19-d838051d53b0",
+        "a7f819c7-ab8d-4950-9447-060a6df0c8e1",
+        "ab8ee5f9-ffee-47fb-80ad-398e50e20dbe",
+        "e55fd010-f0d2-42ae-b3f1-309aa291bf51"
       ]
     ]
   },
   {
-    "id": "c664761d-56b3-484a-9a2b-28865990b38f",
+    "id": "e55fd010-f0d2-42ae-b3f1-309aa291bf51",
+    "type": "change",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "name": "sol 0/1 \u2192 on/off",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.solenoid ? \"on\" : \"off\"",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 420,
+    "y": 140,
+    "wires": [
+      [
+        "58ea65cf-aedc-40a0-bdf6-0a8bb423ca18"
+      ]
+    ]
+  },
+  {
+    "id": "02a73d5d-75d2-4745-bf39-ce949ad1644d",
     "type": "ui_artlessgauge",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "72a55c24-da06-4847-9621-000405b4ce01",
     "order": 1,
     "width": "7",
     "height": "2",
@@ -153,10 +176,10 @@
     "wires": []
   },
   {
-    "id": "40d5824e-c655-4701-88af-b33824268a36",
+    "id": "46d6fd55-2b91-4a54-86cc-8a1a6603f621",
     "type": "ui_artlessgauge",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "72a55c24-da06-4847-9621-000405b4ce01",
     "order": 2,
     "width": "7",
     "height": "2",
@@ -206,10 +229,10 @@
     "wires": []
   },
   {
-    "id": "f17ac8a4-c29e-47a1-bda3-62eef971f2b5",
+    "id": "845d3e4a-43c4-4e89-8b57-e2bf5a39a7e0",
     "type": "ui_artlessgauge",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "72a55c24-da06-4847-9621-000405b4ce01",
     "order": 4,
     "width": "7",
     "height": "2",
@@ -248,9 +271,9 @@
     "wires": []
   },
   {
-    "id": "71e30b33-9469-40ba-be5f-9d42d4741b00",
+    "id": "c48ff201-651b-4e5c-8af0-70cb9cc8ae77",
     "type": "change",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "",
     "rules": [
       {
@@ -265,15 +288,15 @@
     "y": 180,
     "wires": [
       [
-        "88e61dcf-3b14-41b1-a22f-2c4c5ce969cc"
+        "c0d52f1b-0b64-4c10-bfed-3c18f757efd8"
       ]
     ]
   },
   {
-    "id": "88e61dcf-3b14-41b1-a22f-2c4c5ce969cc",
+    "id": "c0d52f1b-0b64-4c10-bfed-3c18f757efd8",
     "type": "ui_chart",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "72a55c24-da06-4847-9621-000405b4ce01",
     "order": 5,
     "width": "4",
     "height": "4",
@@ -306,9 +329,9 @@
     ]
   },
   {
-    "id": "a0713ad2-dfa0-4381-a1b2-50b3b625bd73",
+    "id": "62d6454d-c5b9-4a85-aa19-d838051d53b0",
     "type": "change",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "",
     "rules": [
       {
@@ -323,15 +346,15 @@
     "y": 220,
     "wires": [
       [
-        "576bc31a-3452-40d6-a9ed-91dbc83495e9"
+        "ebc0ac8f-3f13-4c15-87cd-1102fb90366a"
       ]
     ]
   },
   {
-    "id": "576bc31a-3452-40d6-a9ed-91dbc83495e9",
+    "id": "ebc0ac8f-3f13-4c15-87cd-1102fb90366a",
     "type": "ui_chart",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "72a55c24-da06-4847-9621-000405b4ce01",
     "order": 6,
     "width": "3",
     "height": "4",
@@ -364,9 +387,9 @@
     ]
   },
   {
-    "id": "4c9bc65a-3b9c-432a-b8e0-46fca3ffa109",
+    "id": "a7f819c7-ab8d-4950-9447-060a6df0c8e1",
     "type": "change",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "",
     "rules": [
       {
@@ -381,15 +404,15 @@
     "y": 260,
     "wires": [
       [
-        "6ab82553-5964-48d9-9d09-d2fd175a8732"
+        "99431a3a-9bc9-4008-8f9f-a0912802c43b"
       ]
     ]
   },
   {
-    "id": "6ab82553-5964-48d9-9d09-d2fd175a8732",
+    "id": "99431a3a-9bc9-4008-8f9f-a0912802c43b",
     "type": "ui_chart",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "a65092b1-a04a-4a4d-904c-d3f8a739ff61",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "72a55c24-da06-4847-9621-000405b4ce01",
     "order": 3,
     "width": "7",
     "height": "4",
@@ -422,9 +445,9 @@
     ]
   },
   {
-    "id": "de5b11f3-b7f6-4451-99c4-b3840e74d4ef",
+    "id": "ab8ee5f9-ffee-47fb-80ad-398e50e20dbe",
     "type": "change",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "",
     "rules": [
       {
@@ -439,16 +462,16 @@
     "y": 300,
     "wires": [
       [
-        "1834ccfa-b309-4a24-b293-885ec7f17e40",
-        "6021e809-ed1a-4f3a-bbcd-30de1086c159"
+        "3c2b8c89-be1d-4704-86d8-4245347ab826",
+        "6dc7c424-2a5a-4c59-8035-b6227a06a03a"
       ]
     ]
   },
   {
-    "id": "1834ccfa-b309-4a24-b293-885ec7f17e40",
+    "id": "3c2b8c89-be1d-4704-86d8-4245347ab826",
     "type": "ui_artlessgauge",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "2acb4698-7bcd-4730-80e2-00ab8377cff6",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "261896d7-c450-47ad-aa80-d663c88cfd6e",
     "order": 1,
     "width": "7",
     "height": "2",
@@ -486,10 +509,10 @@
     "wires": []
   },
   {
-    "id": "6021e809-ed1a-4f3a-bbcd-30de1086c159",
+    "id": "6dc7c424-2a5a-4c59-8035-b6227a06a03a",
     "type": "ui_chart",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "2acb4698-7bcd-4730-80e2-00ab8377cff6",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "261896d7-c450-47ad-aa80-d663c88cfd6e",
     "order": 3,
     "width": "7",
     "height": "3",
@@ -522,9 +545,9 @@
     ]
   },
   {
-    "id": "b340e336-b909-4093-8502-fde91ebeb1d6",
+    "id": "fe8d60db-3fd1-4437-a1cf-3a61ace326f2",
     "type": "inject",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "Poll sensors (60s)",
     "props": [
       {
@@ -541,27 +564,27 @@
     "y": 440,
     "wires": [
       [
-        "1bc8ac4a-c452-4696-81ac-2185b2cdfd1d"
+        "4b01fc09-59cd-4989-ad92-67c533323dac"
       ]
     ]
   },
   {
-    "id": "1bc8ac4a-c452-4696-81ac-2185b2cdfd1d",
+    "id": "4b01fc09-59cd-4989-ad92-67c533323dac",
     "type": "mqtt out",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "sensors/get",
     "topic": "hygarden/sensors/get",
     "qos": "0",
     "retain": "",
-    "broker": "76de71bc-30ca-46c1-90dd-e0986eb11c5d",
+    "broker": "4460f3c0-2dfa-4b82-9d93-93f01d043951",
     "x": 390,
     "y": 440,
     "wires": []
   },
   {
-    "id": "e483bef6-ba2c-41bf-aa6b-98ba068717f1",
+    "id": "5f7c02b1-6619-46ab-8729-e2e8f2d3aa06",
     "type": "inject",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "Load on start",
     "props": [
       {
@@ -578,14 +601,14 @@
     "y": 520,
     "wires": [
       [
-        "bb5edbfa-c12c-4206-85d5-4999af414f83"
+        "b4c3bb57-915e-4297-9086-61cce063ee4d"
       ]
     ]
   },
   {
-    "id": "bb5edbfa-c12c-4206-85d5-4999af414f83",
+    "id": "b4c3bb57-915e-4297-9086-61cce063ee4d",
     "type": "file in",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "Read Schedule",
     "filename": "/data/hygarden_calendar.json",
     "format": "utf8",
@@ -596,17 +619,17 @@
     "y": 520,
     "wires": [
       [
-        "d46f7874-9730-4527-9822-51110a2733fb"
+        "1fdec32c-32e4-4a50-8f73-871fed6b604c"
       ]
     ]
   },
   {
-    "id": "49e15554-42b9-424b-a6c6-a1b3efe8a93a",
+    "id": "f76f365e-cd48-4457-812e-0c34e90c6a34",
     "type": "catch",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "Ignore missing calendar",
     "scope": [
-      "bb5edbfa-c12c-4206-85d5-4999af414f83"
+      "b4c3bb57-915e-4297-9086-61cce063ee4d"
     ],
     "uncaught": false,
     "x": 320,
@@ -616,10 +639,10 @@
     ]
   },
   {
-    "id": "d46f7874-9730-4527-9822-51110a2733fb",
+    "id": "1fdec32c-32e4-4a50-8f73-871fed6b604c",
     "type": "ui_time_scheduler",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "2acb4698-7bcd-4730-80e2-00ab8377cff6",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "261896d7-c450-47ad-aa80-d663c88cfd6e",
     "name": "",
     "startDay": 0,
     "refresh": 60,
@@ -627,7 +650,7 @@
       "Cedar Hedge"
     ],
     "singleOff": false,
-    "onlySendChange": false,
+    "onlySendChange": true,
     "customPayload": false,
     "eventMode": false,
     "eventOptions": [],
@@ -641,18 +664,18 @@
     "y": 560,
     "wires": [
       [
-        "5ba5caaf-05ae-4b69-9294-4ac987d2f034"
+        "08816bb2-b3eb-4abe-9b9b-e841ed8cbfcc"
       ],
       [
-        "84a14151-e297-4757-b64c-53c32b2b8ba0",
-        "92c3059a-c8c8-4696-8bc5-2cb9022d0b75"
+        "d9b85953-16af-4001-94b1-9158be3a901a",
+        "14473767-59fa-4220-9069-c7ae7113abe8"
       ]
     ]
   },
   {
-    "id": "5ba5caaf-05ae-4b69-9294-4ac987d2f034",
+    "id": "08816bb2-b3eb-4abe-9b9b-e841ed8cbfcc",
     "type": "file",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "Write Schedule",
     "filename": "/data/hygarden_calendar.json",
     "appendNewline": true,
@@ -666,9 +689,9 @@
     ]
   },
   {
-    "id": "84a14151-e297-4757-b64c-53c32b2b8ba0",
+    "id": "d9b85953-16af-4001-94b1-9158be3a901a",
     "type": "change",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "on/off string",
     "rules": [
       {
@@ -683,14 +706,15 @@
     "y": 560,
     "wires": [
       [
-        "4964ff2f-df5e-49d6-ad05-843d770cd37f"
+        "e97c5315-c14a-4642-9405-8340a508298a",
+        "58ea65cf-aedc-40a0-bdf6-0a8bb423ca18"
       ]
     ]
   },
   {
-    "id": "92c3059a-c8c8-4696-8bc5-2cb9022d0b75",
+    "id": "14473767-59fa-4220-9069-c7ae7113abe8",
     "type": "change",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "0/1 for gauge",
     "rules": [
       {
@@ -705,56 +729,49 @@
     "y": 600,
     "wires": [
       [
-        "1834ccfa-b309-4a24-b293-885ec7f17e40"
+        "3c2b8c89-be1d-4704-86d8-4245347ab826"
       ]
     ]
   },
   {
-    "id": "147a9a5c-9395-457e-ae95-508ac1eb092a",
-    "type": "ui_button",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "04606535-490a-41f3-a400-4b0ddb8aa8d0",
+    "id": "58ea65cf-aedc-40a0-bdf6-0a8bb423ca18",
+    "type": "ui_switch",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "bf1f4d44-bd26-42f9-bdd8-3a6934770f7b",
     "order": 1,
-    "width": "3",
+    "width": "4",
     "height": "1",
-    "label": "Solenoid ON",
-    "tooltip": "Manually open solenoid",
-    "payload": "on",
-    "payloadType": "str",
-    "x": 170,
+    "name": "",
+    "label": "Solenoid",
+    "tooltip": "Toggle solenoid",
+    "onvalue": "on",
+    "onvalueType": "str",
+    "offvalue": "off",
+    "offvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "officon": "",
+    "offcolor": "",
+    "animate": true,
+    "decouple": "false",
+    "passthru": false,
+    "topic": "topic",
+    "topicType": "msg",
+    "x": 370,
     "y": 680,
     "wires": [
       [
-        "4964ff2f-df5e-49d6-ad05-843d770cd37f"
+        "e97c5315-c14a-4642-9405-8340a508298a",
+        "f146bfe3-9b6f-4bba-8d2d-7e44beac95c9"
       ]
     ]
   },
   {
-    "id": "ea7c17bf-3820-4747-bdbe-73da09387c97",
+    "id": "e96f4a73-18e3-44d3-a5e6-213cc2b601a0",
     "type": "ui_button",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "04606535-490a-41f3-a400-4b0ddb8aa8d0",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "group": "bf1f4d44-bd26-42f9-bdd8-3a6934770f7b",
     "order": 2,
-    "width": "3",
-    "height": "1",
-    "label": "Solenoid OFF",
-    "tooltip": "Manually close solenoid",
-    "payload": "off",
-    "payloadType": "str",
-    "x": 170,
-    "y": 720,
-    "wires": [
-      [
-        "4964ff2f-df5e-49d6-ad05-843d770cd37f"
-      ]
-    ]
-  },
-  {
-    "id": "2a98ebf6-9fd7-470e-941e-3499de3f457d",
-    "type": "ui_button",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
-    "group": "04606535-490a-41f3-a400-4b0ddb8aa8d0",
-    "order": 3,
     "width": "3",
     "height": "1",
     "label": "Poll sensors now",
@@ -762,24 +779,48 @@
     "payload": "",
     "payloadType": "str",
     "x": 180,
-    "y": 760,
+    "y": 720,
     "wires": [
       [
-        "1bc8ac4a-c452-4696-81ac-2185b2cdfd1d"
+        "4b01fc09-59cd-4989-ad92-67c533323dac"
       ]
     ]
   },
   {
-    "id": "4964ff2f-df5e-49d6-ad05-843d770cd37f",
+    "id": "e97c5315-c14a-4642-9405-8340a508298a",
     "type": "mqtt out",
-    "z": "2693ed0c-25f2-42fe-a3be-6cc4d98e994c",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
     "name": "solenoid",
     "topic": "hygarden/solenoid",
     "qos": "1",
     "retain": "",
-    "broker": "76de71bc-30ca-46c1-90dd-e0986eb11c5d",
+    "broker": "4460f3c0-2dfa-4b82-9d93-93f01d043951",
     "x": 700,
-    "y": 640,
+    "y": 620,
     "wires": []
+  },
+  {
+    "id": "f146bfe3-9b6f-4bba-8d2d-7e44beac95c9",
+    "type": "delay",
+    "z": "535cf1d2-7d8a-4c8c-a822-73e55be0cb5a",
+    "name": "wait 1.5s",
+    "pauseType": "delay",
+    "timeout": "1500",
+    "timeoutUnits": "milliseconds",
+    "rate": "1",
+    "rateUnits": "second",
+    "randomFirst": "1",
+    "randomLast": "5",
+    "randomUnits": "seconds",
+    "drop": true,
+    "allowrate": false,
+    "outputs": 1,
+    "x": 390,
+    "y": 720,
+    "wires": [
+      [
+        "4b01fc09-59cd-4989-ad92-67c533323dac"
+      ]
+    ]
   }
 ]
