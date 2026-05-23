@@ -1,8 +1,0 @@
-{
-  "active" : false,
-  "uuid": "ec05db9c-b74b-4e2f-b3bf-234dc6f0812b",
-  "interval": {
-    "sample":5,
-    "report":20
-  }
-}
